@@ -1,14 +1,15 @@
-
 # TravelRights AI — Project Scope
 
 **Project:** TravelRights AI — Germany-Focused EU Rail Passenger Rights Assistant  
 **Document:** `docs/scope.md`  
-**Version:** 1.0 — MVP scope baseline  
-**Status:** Agreed scope baseline  
+**Version:** 1.0 — Staged-release scope  
+**Status:** Approved scope baseline
+
 **Related documents:**
-- [`requirements.md`](requirements.md) — Requirements baseline.
-- `architecture.md` — Planned system architecture documentation.
-- `decisions.md` — Planned engineering decisions documentation.
+- [`requirements.md`](requirements.md) — Functional and non-functional requirements and acceptance criteria.
+- [`release-plan.md`](release-plan.md) — Planned release scope, deliverables and requirements mapping.
+- [`architecture.md`](architecture.md) — System architecture and technical design.
+- [`decisions.md`](decisions.md) — Significant engineering decisions and rationale.
 
 ---
 
@@ -20,26 +21,26 @@ TravelRights AI is an independent, bilingual AI assistant that helps passengers 
 
 Passengers can ask questions in English or German and receive understandable, evidence-supported explanations with traceable citations.
 
-The project is an educational prototype for practising AI engineering and software development, not a legal-advice service.
+The project is an educational prototype for practising AI engineering and software development. It is not a legal-advice service and is not affiliated with any railway company or public authority.
 
-## 2. Objectives
+## 2. Project Objectives
 
-The MVP aims to:
+The project aims to:
 
-1. Help passengers understand potentially applicable rail passenger rights within the agreed journey types and topics.
+1. Help passengers understand potentially applicable rail passenger rights within the agreed project scope.
 2. Provide accessible explanations in English and German.
 3. Demonstrate a complete RAG application using verified official information.
 4. Preserve important legal conditions, exceptions and applicability limitations.
 5. Handle uncertainty and missing information responsibly.
-6. Demonstrate sound AI engineering practices through a modular, testable application.
+6. Demonstrate sound AI engineering practices through a modular, testable and reproducible application.
 
-Detailed functional and non-functional requirements are defined in [`requirements.md`](requirements.md).
+Development will follow a staged-release approach. The release-specific deliverables and implementation priorities are defined in [`release-plan.md`](release-plan.md).
 
 ## 3. Target Users
 
-### Primary user
+### Primary users
 
-A rail passenger travelling within Germany or internationally between EU Member States who wants to understand their rights in a particular situation.
+Rail passengers travelling within Germany or internationally between EU Member States who want to understand their rights in a particular situation.
 
 ### Typical situations
 
@@ -51,11 +52,13 @@ A rail passenger travelling within Germany or internationally between EU Member 
 
 ## 4. Supported Journey Types
 
-The MVP covers:
+The overall project covers:
 
-- **Long-distance domestic rail journeys within Germany.**
-- **International rail journeys between EU Member States.**
-- General EU rail passenger rights under Regulation (EU) 2021/782, where applicable.
+- Long-distance domestic rail journeys within Germany.
+- International rail journeys between EU Member States.
+- Selected regional and suburban rail journeys in Germany, where applicable passenger-rights rules can be established.
+
+The project focuses on EU passenger rights under Regulation (EU) 2021/782, subject to its scope, conditions and applicable exemptions.
 
 ### Regional and suburban services
 
@@ -63,24 +66,22 @@ Regional and suburban services may be subject to exemptions. The project does no
 
 Where applicability depends on the service category, journey, ticket or an exemption, the assistant must handle that uncertainty appropriately.
 
-The MVP does not promise complete coverage of every national exemption or national railway-law provision.
+The project does not promise complete coverage of every national exemption or national railway-law provision.
 
 ## 5. Supported Passenger-Rights Topics
 
-The MVP includes the following topics, to the extent supported by the curated and verified official source collection:
+The overall project intends to cover the following topics, to the extent supported by the curated and verified official source collection:
 
-| Topic | Intended coverage |
-|---|---|
-| **Train delays** | Relevant passenger rights and conditions following delays. |
-| **Train cancellations** | Options and rights that may be available after cancellation. |
-| **Compensation and reimbursement** | Eligibility conditions, thresholds, exclusions and relevant distinctions. |
-| **Rerouting and assistance** | Relevant rights and conditions concerning rerouting and assistance. |
-| **Missed connections and through-tickets** | Relevant protections and the importance of ticket and journey circumstances. |
-| **Accessibility rights** | Selected rights and limitations supported by verified sources. |
-| **Complaints and enforcement information** | General information about relevant complaint and enforcement routes. |
-| **Applicability and exemptions** | Whether relevant passenger-rights rules may apply to a journey, including possible exemptions. |
+- Train delays.
+- Train cancellations.
+- Compensation and reimbursement.
+- Rerouting and assistance.
+- Missed connections and through-tickets.
+- Selected accessibility rights.
+- General complaints and enforcement information.
+- Applicability of passenger-rights regulations and possible exemptions.
 
-This list defines the intended MVP coverage. It does not imply that every legal scenario or national rule is supported.
+The inclusion of a topic does not imply complete coverage of every legal scenario or national rule. The availability and depth of coverage will depend on the project's verified source collection and staged implementation plan.
 
 ## 6. Evidence and Source Boundaries
 
@@ -100,7 +101,7 @@ Detailed requirements for retrieval, answer grounding, citations, clarification 
 
 ## 7. Explicitly Out of Scope
 
-The MVP does not include:
+The project does not include:
 
 - Air, bus or ship passenger rights.
 - Live train departure or arrival information.
@@ -114,10 +115,11 @@ The MVP does not include:
 - Authentication and user accounts.
 - Image recognition or image-based ticket/document processing.
 - Multi-agent systems.
-- Production-scale deployment.
 - A general travel-planning platform.
 
-Technologies such as LangGraph and MCP may be explored as future extensions, but they are not prerequisites for the initial RAG application.
+Production-scale deployment is not an objective of the initial educational prototype.
+
+Technologies such as LangGraph and MCP may be explored as future extensions, but they are not prerequisites for the agreed application architecture.
 
 ## 8. Product and Technical Boundaries
 
@@ -144,45 +146,31 @@ The application follows a separated frontend/backend architecture:
 - The backend orchestrates the RAG pipeline.
 - Document ingestion runs separately from normal chat requests.
 - PostgreSQL with pgvector stores source documents or chunks, metadata and embeddings.
-- The two LLM providers are configurable so they can be tested and compared.
 
-The agreed stack and architecture are project constraints. Changes must be discussed and justified before implementation.
+Some stack capabilities will be introduced progressively across releases. The agreed technology choices and architectural boundaries remain project constraints. Changes must be discussed and justified before implementation.
 
 Detailed component design and data flows are maintained in [`architecture.md`](architecture.md).
 
 ## 9. Scope Acceptance and Change Control
 
-### 9.1 Scope acceptance
+The project scope defines the overall boundaries of TravelRights AI. Individual releases have their own deliverables and completion criteria, documented in [`release-plan.md`](release-plan.md).
 
-The MVP is considered within its agreed scope when:
+A release is not considered complete merely because its code has been written. Its agreed functionality must also be tested and its limitations documented.
 
-- It addresses the supported passenger-rights topics and journey types defined in this document.
-- It supports English and German interaction.
-- It handles regional and suburban service applicability cautiously.
-- It communicates when a request falls outside the supported scope.
-- It does not implement explicitly excluded features.
-- It follows the agreed technology stack and frontend/backend/ingestion separation.
+Proposed scope changes must be reviewed before implementation. The review should consider:
 
-Detailed functional and non-functional acceptance criteria are maintained in [`requirements.md`](requirements.md).
-
-### 9.2 Scope change control
-
-A proposed feature or change must be reviewed before being added to the MVP.
-
-The review should consider:
-
-1. Does it directly support the project's purpose and target users?
+1. Does the change support the project's purpose and target users?
 2. Is it within the agreed journey types and passenger-rights topics?
 3. Can it be supported by verified official sources?
-4. Does it introduce legal, technical or evaluation complexity that changes the agreed boundaries?
-5. Which existing requirements, acceptance criteria or deliverables would need to change?
+4. Does it introduce legal, technical or evaluation complexity?
+5. Which requirements, acceptance criteria or release deliverables would need to change?
 
-Approved scope changes must be reflected in this document and reviewed against the requirements and traceability matrix.
-
-Out-of-scope ideas may be recorded as future extensions without being added to the MVP.
+Approved changes must be reflected in the relevant project documentation, including the requirements and release plan where necessary.
 
 ## 10. Current Status
 
-**Scope baseline:** Agreed for use as the starting point for system design.
+**Scope baseline:** Approved scope baseline
 
-**Important limitation:** Agreement on scope does not mean that the source corpus is complete or that every legal scenario has been verified. Source verification, ingestion checks, implementation and evaluation remain future project work.
+The overall project vision and technical boundaries are retained, with implementation organised into staged releases.
+
+Agreement on this scope does not mean that the source corpus is complete or that every legal scenario has been verified. Source verification, ingestion checks, implementation and evaluation remain project work to be completed.
