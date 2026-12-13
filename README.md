@@ -35,13 +35,13 @@ pytest
 Build Docker image:
 
 ```bash
-docker build -t reusable-ai-template .
+docker build -t travelrights-ai .
 ```
 
 Run Docker:
 
 ```bash
-docker run --rm reusable-ai-template
+docker run --rm travelrights-ai
 ```
 
 ## Learning Notes

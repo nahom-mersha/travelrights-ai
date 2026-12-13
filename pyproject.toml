@@ -1,11 +1,11 @@
 [build-system]
-requires = ["setuptools"]
+requires = ["setuptools>=68"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "reusable-ai-template"
+name = "travelrights-ai"
 version = "0.1.0"
-description = "A reusable Python project template for AI engineering projects"
+description = "A bilingual RAG assistant for EU rail passenger rights in Germany"
 requires-python = ">=3.10"
 dependencies = []
 
