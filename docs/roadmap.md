@@ -1,181 +1,60 @@
 # TravelRights AI — Project Roadmap
 
-## 1. Project Overview
+**Project:** TravelRights AI – RAG Engineering  
+**Document:** `docs/roadmap.md`  
+**Version:** 1.0 — Initial development roadmap  
+**Status:** Approved development roadmap
 
-TravelRights AI is an independent, bilingual (English and German) RAG-based assistant designed to help rail passengers understand their rights under applicable EU passenger-rights rules, with a focus on Germany.
+## 1. Purpose
 
-The application retrieves information from a curated collection of verified official sources and generates evidence-grounded answers with traceable citations.
+This roadmap outlines the planned development direction of TravelRights AI, from the first working prototype towards the broader project vision.
 
-The project focuses on building a complete AI application while applying sound software engineering practices, from requirements engineering and system design to evaluation and deployment.
+Development is organised into four progressive releases. Each release builds on the previous one, gradually expanding the assistant's capabilities and improving its reliability.
 
-## 2. Project Scope
+Detailed release objectives, features and completion criteria are defined in `release-plan.md`.
 
-**Supported areas**
-- Long-distance domestic rail journeys within Germany.
-- International rail journeys between EU Member States.
-- Relevant EU rail passenger-rights provisions.
-- Selected regional and suburban rail scenarios, with attention to applicable exemptions.
+## 2. Development Phases
 
-**Core capabilities**
-- Accept questions in English and German.
-- Retrieve relevant information from official sources.
-- Explain rights, conditions, exceptions and limitations.
-- Ask clarifying questions when essential information is missing.
-- Provide traceable citations to supporting sources.
-- Communicate uncertainty and abstain when evidence is insufficient.
+### Phase 1 — First Working Prototype (V1)
 
-**Out of scope**
-- Air, bus and ship passenger rights.
-- Live train tracking and ticket booking.
-- Automated claim submission.
-- Official decisions or individualized legal advice.
-- Production-scale travel services.
+Establish the foundation of TravelRights AI by building an end-to-end bilingual RAG application for delayed long-distance domestic rail journeys in Germany.
 
-TravelRights AI is an educational prototype, not an official or legally authoritative passenger-rights service.
+**Milestone:** Demonstrate a working application that retrieves official evidence and provides grounded answers with traceable citations in English and German.
 
-## 3. Technology Stack
+### Phase 2 — Expanded Passenger-Rights Assistant (V2)
 
-| Area | Technology |
-|---|---|
-| Language | Python |
-| Frontend | Streamlit |
-| Backend | FastAPI |
-| RAG framework | LangChain |
-| Database and vector search | PostgreSQL + pgvector |
-| LLM integration | Two configurable providers |
-| Tracing and evaluation | LangSmith |
-| Validation | Pydantic |
-| Testing | pytest |
-| Containers | Docker Compose |
-| CI | GitHub Actions |
-| Version control | Git and GitHub |
+Extend the assistant to cover additional domestic passenger situations and introduce conversational context.
 
-## 4. System Architecture
+**Milestone:** Support a broader range of domestic passenger questions while maintaining relevant context across conversations.
 
-The application follows a separated frontend/backend architecture.
+### Phase 3 — Broader Legal Coverage and Reliability (V3)
 
-- **Streamlit:** Provides the user interface.
-- **FastAPI:** Exposes the application API and orchestrates requests.
-- **RAG pipeline:** Handles retrieval, evidence assessment and grounded answer generation.
-- **PostgreSQL + pgvector:** Stores document chunks, metadata and embeddings.
-- **LLM providers:** Generate answers using retrieved evidence.
-- **LangSmith:** Supports tracing, debugging and evaluation.
+Expand coverage to selected international and regional rail journeys, while strengthening retrieval quality, legal applicability handling and systematic evaluation.
 
-Document ingestion is performed separately from normal chat requests.
+**Milestone:** Demonstrate reliable, evidence-supported answers across additional journey types, with documented evaluation results and limitations.
 
-**Ingestion flow**
+### Phase 4 — Complete Original MVP Vision (V4)
 
-Official sources → Text extraction → Cleaning → Structure-aware chunking → Metadata preservation → Embeddings → PostgreSQL/pgvector.
+Consolidate the broader project vision by expanding passenger-rights coverage and strengthening testing, reproducibility and engineering quality.
 
-**Question-answering flow**
+**Milestone:** Deliver a documented and reproducible application with verified functionality and clearly identified remaining limitations.
 
-User question → Query embedding → Retrieval → Evidence assessment → Grounded prompt → LLM generation → Answer with citations.
+## 3. Development Approach
 
-## 5. Development Roadmap
+Development follows an iterative process:
 
-The project is organised into three development phases.
+**Plan → Design → Implement → Test → Evaluate → Improve**
 
-### Phase 1 — Engineering Foundations and Data Pipeline
+Each phase builds on the existing application. Progress is assessed through implemented functionality and verification evidence rather than code completion alone.
 
-**Goal:** Establish the project foundation and make verified official information searchable.
+Legal accuracy, official-source traceability and appropriate handling of uncertainty remain priorities throughout development.
 
-Key activities:
-- Requirements engineering and scope definition.
-- System architecture and repository setup.
-- Official source collection and verification.
-- Text extraction, cleaning and structure-aware chunking.
-- Embedding generation and PostgreSQL/pgvector integration.
+## 4. Roadmap Evolution
 
-**Expected milestone:** Verified official source passages are processed, stored and searchable.
+This roadmap reflects the current development plan. Priorities and milestones may be adjusted when implementation findings, legal-source verification, evaluation results or technical constraints justify a change.
 
-### Phase 2 — RAG and API Development
+Significant changes will be reflected in the relevant project documentation.
 
-**Goal:** Build the bilingual retrieval and generation pipeline.
+---
 
-Key activities:
-- Implement retrieval using LangChain.
-- Integrate two configurable LLM providers.
-- Generate evidence-grounded answers with citations.
-- Handle missing information, uncertainty and applicability.
-- Expose the functionality through FastAPI.
-
-**Expected milestone:** The backend can answer supported English and German questions using retrieved official evidence.
-
-### Phase 3 — Interface, Evaluation and Engineering Quality
-
-**Goal:** Complete and verify the application.
-
-Key activities:
-- Build the Streamlit interface and connect it to FastAPI over HTTP.
-- Develop a bilingual evaluation dataset.
-- Evaluate retrieval, groundedness, citation accuracy and abstention.
-- Integrate LangSmith tracing.
-- Implement unit, integration and API tests.
-- Add logging, error handling and configuration management.
-- Containerise the application with Docker Compose.
-- Configure automated checks with GitHub Actions.
-- Complete technical documentation.
-
-**Expected milestone:** A tested, documented and reproducible RAG application.
-
-## 6. Evaluation Strategy
-
-The application will be evaluated using representative English and German passenger-rights scenarios.
-
-Evaluation will cover:
-
-- Retrieval relevance and coverage.
-- Answer correctness and groundedness.
-- Citation accuracy and source coverage.
-- Preservation of legal conditions and exceptions.
-- Applicability and exemption handling.
-- Clarification and abstention behaviour.
-- Latency and approximate request cost.
-- Differences between LLM providers and languages.
-
-Evaluation results and known limitations will be documented. Performance claims will be based on measured results rather than assumptions.
-
-## 7. Engineering Practices
-
-Development follows an iterative software development lifecycle:
-
-**Requirements → Design → Implementation → Testing → Review → Documentation → Iteration**
-
-The project uses:
-- Git branches and descriptive commits.
-- Pull Requests and code review.
-- Requirements-to-test traceability.
-- Unit, integration and API testing.
-- Secure configuration and secret management.
-- Documented architectural and technical decisions.
-- Reproducible development and deployment workflows.
-
-The repository uses a Python `src/` layout with the `travelrights_ai` package.
-
-## 8. Definition of Done
-
-The MVP is considered complete when:
-
-- English and German questions are supported.
-- Relevant information is retrieved from verified official sources.
-- Answers are grounded in retrieved evidence and include traceable citations.
-- Important legal conditions, exceptions and applicability limitations are preserved.
-- The assistant can clarify missing information and abstain when evidence is insufficient.
-- Both LLM providers are configurable and evaluated.
-- FastAPI and Streamlit operate as separate components.
-- PostgreSQL/pgvector stores and retrieves document embeddings.
-- Evaluation results are documented.
-- Relevant automated tests pass.
-- Docker Compose provides a reproducible application setup.
-- GitHub Actions runs the project's automated checks.
-- Documentation explains the architecture, setup, results and limitations.
-
-## 9. Project Evolution
-
-This roadmap represents the current development baseline. Changes may be made when implementation findings, evaluation results, source verification or technical constraints justify them.
-
-Significant changes will be documented with their rationale.
-
-The MVP scope and agreed technology stack will remain stable unless a change is explicitly reviewed and agreed upon.
-
-**Guiding principle:** Build a working TravelRights AI RAG application while developing the engineering skills and understanding required to design, implement, evaluate and maintain reliable AI applications.
+**Guiding principle:** Build TravelRights AI incrementally while developing the engineering skills required to design, implement, evaluate and maintain reliable AI applications.
